@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parse as babelParse } from '@babel/parser';
@@ -390,6 +391,14 @@ function findDefaultExportArray(
   return null;
 }
 
+// Notes are stored by page index, so a save names the page list it was made
+// against and is refused once that list has changed.
+export function pageLayoutOfSource(source: string): string {
+  const found = findDefaultExportArray(source);
+  const pages = found ? found.elements.map((el) => source.slice(el.start, el.end)) : null;
+  return createHash('sha1').update(JSON.stringify(pages)).digest('hex').slice(0, 16);
+}
+
 /**
  * Rewrite `export default [...]` so its elements appear in the requested order.
  *
@@ -561,6 +570,25 @@ export function duplicateNotesElementInSource(source: string, index: number): st
   if (index >= elementTexts.length) return source;
   const next = elementTexts.slice();
   next.splice(index + 1, 0, next[index]);
+  return rebuildNotesArray(source, arrayStart, arrayEnd, next);
+}
+
+/**
+ * Open an empty slot at `index` so the `notes` export stays index-aligned with
+ * `export default [...]` after a page is inserted there. Returns the original
+ * source when no `notes` export exists or the slot falls past the recorded
+ * notes, or `null` if the shape is too surprising.
+ */
+export function insertNotesElementInSource(source: string, index: number): string | null {
+  if (!Number.isInteger(index) || index < 0) return null;
+  const found = findNotesArray(source);
+  if (found === 'invalid') return null;
+  if (found === null) return source;
+
+  const { arrayStart, arrayEnd, elementTexts } = found;
+  if (index >= elementTexts.length) return source;
+  const next = elementTexts.slice();
+  next.splice(index, 0, 'undefined');
   return rebuildNotesArray(source, arrayStart, arrayEnd, next);
 }
 
