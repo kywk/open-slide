@@ -1,6 +1,6 @@
 {
   "name": "@kywk/open-slide-cli",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Scaffold an open-slide workspace with Claude Code skills preconfigured.",
   "type": "module",
   "bin": {
