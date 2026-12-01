@@ -1,5 +1,11 @@
 # @kywk/open-slide-cli
 
+## 2.1.2
+
+### Patch Changes
+
+- Copy workspace skills from the installed @kywk/open-slide-core package during initialization.
+
 ## 2.1.1
 
 ### Patch Changes
