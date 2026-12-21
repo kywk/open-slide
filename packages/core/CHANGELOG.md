@@ -1,5 +1,15 @@
 # @kywk/open-slide-core
 
+## 2.5.0
+
+### Minor Changes
+
+- [#540](https://github.com/open-slide/open-slide/pull/540) [`72b752e`](https://github.com/kywk/open-slide/commit/72b752e2e43bb9cc303538de71d7a0318ebf59c4) Thanks [@ridemountainpig](https://github.com/ridemountainpig)! - Add a per-page time budget: export `durations` (seconds per page) and the presenter view shows a slide timer that turns red when a page runs over, an ahead/behind schedule readout, and a Reset that restarts every timer on both windows.
+
+### Patch Changes
+
+- [#692](https://github.com/open-slide/open-slide/pull/692) [`760fe94`](https://github.com/kywk/open-slide/commit/760fe94b68b913527a2f840391975cdd3d1d16b6) Thanks [@1weiho](https://github.com/1weiho)! - Stop re-rendering slides and thumbnails when the editor or presenter UI around them updates, and animate the outgoing page out without mounting it a second time.
+
 ## 2.4.0
 
 ### Minor Changes
